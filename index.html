@@ -167,7 +167,13 @@
       <div class="row"><span>특강비</span><span>150,000원</span></div>
       <div class="row total"><span>합계</span><span>200,000원</span></div>
     </div>
-    <div class="hint" style="margin-top:10px">입금 계좌는 위 참가비 안내와 같습니다. (국민은행 205502-04-515303 이대원)</div>
+    <div class="bank">
+      <div>
+        <small>참가비 입금 · 국민은행 · 예금주 이보현(로보메이커스)</small>
+        <b>816937-04-015915</b>
+      </div>
+      <button class="btn-s" type="button" id="copyBtnJr">계좌 복사</button>
+    </div>
     <a class="site" href="https://worldrobotleague.net/rules/botball/" target="_blank" rel="noopener">봇볼 프리미어 오픈 · 루키 과제 소개 보기 ›</a>
     <div class="notice">봇볼 종목·과제에 대한 문의는 <b>원장님께</b> 해 주세요.</div>
   </section>
@@ -213,7 +219,7 @@
     <h3>참가신청이 접수되었습니다</h3>
     <p id="doneMsg"></p>
     <div class="bank" style="text-align:left;margin-top:20px">
-      <div><small>국민은행 · 예금주 이대원 · <span id="doneAmt">700,000원</span></small><b>205502-04-515303</b></div>
+      <div><small>국민은행 · 예금주 <span id="doneHolder">이대원</span> · <span id="doneAmt">700,000원</span></small><b id="doneAcct">205502-04-515303</b></div>
       <button class="btn-s" type="button" id="copyBtn2">계좌 복사</button>
     </div>
     <p style="margin-top:14px">입금이 확인되면 신청이 확정됩니다.</p>
@@ -237,14 +243,20 @@
     e.target.value = d.length < 4 ? d : d.length < 8 ? d.slice(0,3)+"-"+d.slice(3) : d.slice(0,3)+"-"+d.slice(3,d.length-4)+"-"+d.slice(-4);
   });
 
-  function copyAcct(btn){
-    const t = "국민은행 205502-04-515303 이대원";
+  const ACCT = {
+    wrl: { no: "205502-04-515303", holder: "이대원" },
+    jr:  { no: "816937-04-015915", holder: "이보현(로보메이커스)" }
+  };
+  let doneProg = "wrl";
+  function copyAcct(btn, k){
+    const t = "국민은행 " + ACCT[k].no + " " + ACCT[k].holder;
     const ok = () => { const o = btn.textContent; btn.textContent = "복사됨"; setTimeout(()=>btn.textContent=o, 1500); };
     if (navigator.clipboard) navigator.clipboard.writeText(t).then(ok).catch(()=>{});
     else { const ta=document.createElement("textarea"); ta.value=t; document.body.appendChild(ta); ta.select(); try{document.execCommand("copy");ok();}catch(e){} ta.remove(); }
   }
-  $("copyBtn").onclick = e => copyAcct(e.target);
-  $("copyBtn2").onclick = e => copyAcct(e.target);
+  $("copyBtn").onclick = e => copyAcct(e.target, "wrl");
+  $("copyBtnJr").onclick = e => copyAcct(e.target, "jr");
+  $("copyBtn2").onclick = e => copyAcct(e.target, doneProg);
 
   // 프로그램별 접수 기간 (한국 시간) — 1초마다 다시 검사해 새로고침 없이 열리고 닫힘
   const PROGS = {
@@ -310,6 +322,9 @@
       if (!data.ok) throw new Error(data.message || "접수에 실패했습니다.");
       $("formCard").classList.add("hidden");
       $("doneAmt").textContent = PROGS[prog].amount;
+      doneProg = prog;
+      $("doneAcct").textContent = ACCT[prog].no;
+      $("doneHolder").textContent = ACCT[prog].holder;
       $("doneMsg").textContent = data.duplicate
         ? `${name} 원생은 이미 ${PROGS[prog].label}에 신청되어 있습니다.`
         : `${name} 원생의 ${PROGS[prog].label} 신청이 운영자에게 전달되었습니다.`;
