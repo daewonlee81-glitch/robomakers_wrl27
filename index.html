@@ -70,6 +70,7 @@
   .pbox{background:var(--blue-l);border-radius:10px;padding:12px 14px;font-size:14px;margin-bottom:4px}
   .pbox b{color:var(--blue-d)}
   .closed{background:var(--warn-bg);color:var(--warn);border-radius:10px;padding:14px;font-size:15px;font-weight:700;text-align:center;margin-top:12px}
+  a.period{color:#fff;text-decoration:none}
   .periods{display:flex;flex-direction:column;align-items:center;gap:6px}
   .dates.six{grid-template-columns:repeat(3,1fr)}
   .tag{display:inline-block;font-size:12px;font-weight:700;color:#fff;background:#e46b1c;border-radius:6px;padding:2px 8px;margin-left:2px}
@@ -77,6 +78,7 @@
   .contest b{color:#b54708}
   .notice a{color:inherit;font-weight:700}
   .prog{display:grid;gap:8px}
+  .prog.hidden{display:none}
   .opt{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:0;font-weight:400;cursor:pointer}
   .opt input{width:18px;height:18px;margin-top:3px;accent-color:var(--blue);flex:none}
   .opt b{display:block;font-size:15px}
@@ -92,7 +94,7 @@
   <p>로보메이커스 원생 대상 캠프 · 대회 특강</p>
   <div class="periods">
     <div class="period">로보메이커스 접수 11. 23.(월) ~ 12. 4.(금)</div>
-    <div class="period">주니어 봇볼 챌린지 접수 ~ 12. 31.(목)</div>
+    <a class="period" href="junior/">주니어 봇볼 챌린지 안내 · 신청 ›</a>
   </div>
 </header>
 
@@ -144,54 +146,25 @@
       <div><span>시간</span><span>매주 11:00 ~ 17:00</span></div>
       <div><span>준비물</span><span>점심 식대 1만원 지참</span></div>
     </div>
-    <div class="notice">초등 저학년(1~2학년)은 아래 <a href="#junior">주니어 봇볼 챌린지</a>를 확인해 주세요.</div>
+    <div class="notice">초등 저학년(1~2학년)은 <a href="junior/">주니어 봇볼 챌린지 안내 페이지</a>를 확인해 주세요.</div>
   </section>
 
   <section class="card" id="junior">
     <h2><span class="no">4</span>주니어 봇볼 챌린지 <span class="tag">초등 1~2학년</span></h2>
-    <p style="font-size:14px;color:var(--sub);margin:-6px 0 14px">로보메이커스 주니어 봇볼 챌린지 특강 및 경진대회 참가 안내</p>
-    <div class="dates six">
-      <div class="date"><div class="m">2월</div><div class="d">5</div><div class="w">금요일</div></div>
-      <div class="date"><div class="m">2월</div><div class="d">10</div><div class="w">수요일</div></div>
-      <div class="date"><div class="m">2월</div><div class="d">11</div><div class="w">목요일</div></div>
-      <div class="date"><div class="m">2월</div><div class="d">12</div><div class="w">금요일</div></div>
-      <div class="date"><div class="m">2월</div><div class="d">15</div><div class="w">월요일</div></div>
-      <div class="date"><div class="m">2월</div><div class="d">16</div><div class="w">화요일</div></div>
-    </div>
-    <div class="meta">
-      <div><span>특강 시간</span><span>오전 10:00 ~ 12:00 (6회)</span></div>
-    </div>
-    <div class="contest">경진대회 <b>2027. 2. 21.(일)</b> · 당일 참가</div>
-    <div class="fee" style="margin-top:16px">
-      <div class="row"><span>대회 참가비</span><span>50,000원</span></div>
-      <div class="row"><span>특강비</span><span>150,000원</span></div>
-      <div class="row total"><span>합계</span><span>200,000원</span></div>
-    </div>
-    <div class="bank">
-      <div>
-        <small>참가비 입금 · 국민은행 · 예금주 이보현(로보메이커스)</small>
-        <b>816937-04-015915</b>
-      </div>
-      <button class="btn-s" type="button" id="copyBtnJr">계좌 복사</button>
-    </div>
-    <a class="site" href="https://worldrobotleague.net/rules/botball/" target="_blank" rel="noopener">봇볼 프리미어 오픈 · 루키 과제 소개 보기 ›</a>
-    <div class="notice">봇볼 종목·과제에 대한 문의는 <b>원장님께</b> 해 주세요.</div>
+    <p style="font-size:14px;color:var(--sub)">초등 1~2학년 대상 주니어 봇볼 챌린지 특강 및 경진대회는 별도 페이지에서 안내 · 신청받습니다.</p>
+    <a class="site" href="junior/">주니어 봇볼 챌린지 안내 · 신청하기 ›</a>
   </section>
 
   <section class="card" id="formCard">
     <h2><span class="no">5</span>참가신청</h2>
     <div class="pbox">
-      월드로봇리그 · 로보레이브 <b>2026. 11. 23.(월) ~ 12. 4.(금)</b><br>
-      주니어 봇볼 챌린지 <b>~ 2026. 12. 31.(목)</b>
+      로보메이커스 접수 기간 <b>2026. 11. 23.(월) ~ 12. 4.(금)</b>
     </div>
     <div class="closed hidden" id="closedMsg"></div>
     <form id="form" novalidate>
-      <label>신청 프로그램 <span class="req">*</span></label>
-      <div class="prog">
+      <div class="prog hidden">
         <label class="opt" id="opt-wrl"><input type="radio" name="prog" value="wrl">
           <span><b>월드로봇리그 · 로보레이브 캠프 + 대회 특강</b><small>700,000원 · 접수 ~ 12. 4.(금)</small></span></label>
-        <label class="opt" id="opt-jr"><input type="radio" name="prog" value="jr">
-          <span><b>주니어 봇볼 챌린지 (초등 1~2학년)</b><small>200,000원 · 접수 ~ 12. 31.(목)</small></span></label>
       </div>
 
       <label for="name">참가 원생 이름 <span class="req">*</span></label>
@@ -255,15 +228,12 @@
     else { const ta=document.createElement("textarea"); ta.value=t; document.body.appendChild(ta); ta.select(); try{document.execCommand("copy");ok();}catch(e){} ta.remove(); }
   }
   $("copyBtn").onclick = e => copyAcct(e.target, "wrl");
-  $("copyBtnJr").onclick = e => copyAcct(e.target, "jr");
   $("copyBtn2").onclick = e => copyAcct(e.target, doneProg);
 
   // 프로그램별 접수 기간 (한국 시간) — 1초마다 다시 검사해 새로고침 없이 열리고 닫힘
   const PROGS = {
     wrl: { label: "월드로봇리그 · 로보레이브 캠프 + 대회 특강", amount: "700,000원", tag: "",
            open: new Date("2026-11-23T00:00:00+09:00"), close: new Date("2026-12-05T00:00:00+09:00") }, // 12. 4. 자정까지
-    jr:  { label: "주니어 봇볼 챌린지", amount: "200,000원", tag: " [주니어봇볼]",
-           open: new Date("2026-12-02T00:00:00+09:00"), close: new Date("2027-01-01T00:00:00+09:00") }  // 12. 31. 자정까지
   };
   const isOpen = k => { const n = Date.now(); return n >= PROGS[k].open && n < PROGS[k].close; };
   const lastClose = Math.max(...Object.values(PROGS).map(p => +p.close));

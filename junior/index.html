@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>로보메이커스 | 주니어 봇볼 챌린지 특강 · 경진대회 참가신청</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  /* ===== 설정: Apps Script 웹앱 URL을 아래 script의 API_URL에 넣으세요 ===== */
+  :root{
+    --blue:#1757c2; --blue-d:#0e3d8f; --blue-l:#e8f0fd; --ink:#1b2433; --sub:#5b6677;
+    --line:#dfe5ee; --bg:#f4f7fb; --ok:#127a4b; --warn:#b54708; --warn-bg:#fff6e8; --r:14px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Noto Sans KR',system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;word-break:keep-all;overflow-wrap:anywhere;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:560px;margin:0 auto;padding:0 16px 48px}
+  header{background:linear-gradient(140deg,var(--blue-d),var(--blue));color:#fff;padding:36px 20px 64px;text-align:center}
+  header .brand{font-size:13px;font-weight:700;letter-spacing:.12em;opacity:.85}
+  header h1{font-size:24px;font-weight:900;line-height:1.35;margin:10px 0 8px}
+  header p{font-size:14px;opacity:.9}
+  .card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:22px 20px;margin-top:16px;box-shadow:0 2px 8px rgba(20,40,80,.05)}
+  .card.first{margin-top:-40px}
+  h2{font-size:17px;font-weight:700;margin-bottom:14px;display:flex;align-items:center;gap:8px}
+  h2 .no{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:var(--blue);color:#fff;font-size:13px}
+  .fee{display:grid;gap:8px}
+  .fee .row{display:flex;justify-content:space-between;font-size:15px;color:var(--sub)}
+  .fee .total{border-top:1px dashed var(--line);padding-top:10px;margin-top:2px;font-weight:900;font-size:20px;color:var(--blue)}
+  .fee .total span:first-child{color:var(--ink);font-size:16px;align-self:center}
+  .bank{margin-top:16px;background:var(--blue-l);border-radius:10px;padding:14px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .bank b{display:block;font-size:17px;letter-spacing:.02em}
+  .bank small{color:var(--sub);font-size:13px}
+  .btn-s{border:1px solid var(--blue);background:#fff;color:var(--blue);font:inherit;font-size:13px;font-weight:700;padding:7px 12px;border-radius:8px;cursor:pointer;white-space:nowrap}
+  .dates{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+  .date{border:1px solid var(--line);border-radius:10px;text-align:center;padding:10px 4px}
+  .date .m{font-size:12px;color:var(--sub)}
+  .date .d{font-size:22px;font-weight:900;color:var(--blue);line-height:1.2}
+  .date .w{font-size:12px;color:var(--sub)}
+  .meta{margin-top:14px;display:grid;gap:6px;font-size:14px}
+  .meta div{display:flex;gap:8px}
+  .meta div span:first-child{color:var(--sub);min-width:64px}
+  .notice{background:var(--warn-bg);color:var(--warn);border-radius:10px;padding:12px 14px;font-size:14px;margin-top:16px}
+  label{display:block;font-size:14px;font-weight:500;margin:14px 0 6px}
+  label .req{color:#d92d20}
+  input[type=text],input[type=tel],select{width:100%;font:inherit;font-size:16px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+  input:focus,select:focus{outline:2px solid var(--blue);outline-offset:-1px;border-color:var(--blue)}
+  .hint{font-size:12px;color:var(--sub);margin-top:4px}
+  .agree{display:flex;gap:10px;align-items:flex-start;margin-top:18px;font-size:13px;color:var(--sub)}
+  .agree input{width:18px;height:18px;margin-top:2px;accent-color:var(--blue);flex:none}
+  .submit{width:100%;margin-top:20px;background:var(--blue);color:#fff;border:0;border-radius:12px;font:inherit;font-size:17px;font-weight:700;padding:15px;cursor:pointer}
+  .submit:disabled{opacity:.6;cursor:wait}
+  .err{color:#d92d20;font-size:13px;margin-top:10px;min-height:1em}
+  .done{text-align:center;padding:30px 20px}
+  .done .ic{width:60px;height:60px;border-radius:50%;background:#e7f6ee;color:var(--ok);font-size:32px;display:flex;align-items:center;justify-content:center;margin:0 auto 14px}
+  .done h3{font-size:20px;margin-bottom:6px}
+  .done p{color:var(--sub);font-size:14px}
+  .hidden{display:none}
+  footer{text-align:center;font-size:12px;color:var(--sub);margin-top:28px;line-height:1.8}
+  .period{display:inline-block;margin-top:14px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:7px 16px;font-size:14px;font-weight:700}
+  .poster{display:block;width:100%;border-radius:10px;border:1px solid var(--line)}
+  .facts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+  .fact{background:var(--bg);border-radius:10px;padding:10px 12px}
+  .fact small{display:block;font-size:12px;color:var(--sub)}
+  .fact b{font-size:14px;line-height:1.4;display:block}
+  .incl{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+  .incl span{font-size:13px;background:var(--blue-l);color:var(--blue-d);border-radius:999px;padding:4px 10px;font-weight:500}
+  .next{margin-top:14px;font-size:13px;color:var(--sub);display:grid;gap:6px}
+  .next b{color:var(--ink)}
+  .site{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:16px;border:1px solid var(--blue);color:var(--blue);border-radius:12px;padding:12px;font-weight:700;font-size:15px;text-decoration:none}
+  .pbox{background:var(--blue-l);border-radius:10px;padding:12px 14px;font-size:14px;margin-bottom:4px}
+  .pbox b{color:var(--blue-d)}
+  .closed{background:var(--warn-bg);color:var(--warn);border-radius:10px;padding:14px;font-size:15px;font-weight:700;text-align:center;margin-top:12px}
+  a.back{display:block;text-align:center;margin-top:12px;font-size:13px;color:var(--sub)}
+  .periods{display:flex;flex-direction:column;align-items:center;gap:6px}
+  .dates.six{grid-template-columns:repeat(3,1fr)}
+  .tag{display:inline-block;font-size:12px;font-weight:700;color:#fff;background:#e46b1c;border-radius:6px;padding:2px 8px;margin-left:2px}
+  .contest{margin-top:14px;border:1px solid #f3c79f;background:#fff8f1;border-radius:10px;padding:12px 14px;font-size:14px}
+  .contest b{color:#b54708}
+  .notice a{color:inherit;font-weight:700}
+  .prog{display:grid;gap:8px}
+  .prog.hidden{display:none}
+  .opt{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:0;font-weight:400;cursor:pointer}
+  .opt input{width:18px;height:18px;margin-top:3px;accent-color:var(--blue);flex:none}
+  .opt b{display:block;font-size:15px}
+  .opt small{font-size:13px;color:var(--sub)}
+  .opt:has(input:checked){border-color:var(--blue);background:var(--blue-l)}
+  .opt.off{opacity:.5;cursor:not-allowed}
+</style>
+</head>
+<body>
+<header style="background:linear-gradient(140deg,#a8420f,#e46b1c)">
+  <div class="brand">ROBOMAKERS · JUNIOR BOTBALL</div>
+  <h1>주니어 봇볼 챌린지<br>특강 및 경진대회 참가 안내</h1>
+  <p>로보메이커스 초등 1~2학년 대상</p>
+  <div class="periods">
+    <div class="period">접수 ~ 2026. 12. 31.(목)</div>
+  </div>
+</header>
+
+<div class="wrap">
+  <section class="card first">
+    <h2><span class="no">1</span>행사 안내 <span class="tag">초등 1~2학년</span></h2>
+    <h3 style="font-size:15px;margin-bottom:10px">특강 일정</h3>
+    <div class="dates six">
+      <div class="date"><div class="m">2월</div><div class="d">5</div><div class="w">금요일</div></div>
+      <div class="date"><div class="m">2월</div><div class="d">10</div><div class="w">수요일</div></div>
+      <div class="date"><div class="m">2월</div><div class="d">11</div><div class="w">목요일</div></div>
+      <div class="date"><div class="m">2월</div><div class="d">12</div><div class="w">금요일</div></div>
+      <div class="date"><div class="m">2월</div><div class="d">15</div><div class="w">월요일</div></div>
+      <div class="date"><div class="m">2월</div><div class="d">16</div><div class="w">화요일</div></div>
+    </div>
+    <div class="meta">
+      <div><span>특강 시간</span><span>오전 10:00 ~ 12:00 (6회)</span></div>
+    </div>
+    <div class="contest">경진대회 <b>2027. 2. 21.(일)</b> · 당일 참가</div>
+    <a class="site" href="https://worldrobotleague.net/rules/botball/" target="_blank" rel="noopener">봇볼 프리미어 오픈 · 루키 과제 소개 보기 ›</a>
+    <div class="notice">봇볼 종목·과제에 대한 문의는 <b>원장님께</b> 해 주세요.</div>
+  </section>
+
+  <section class="card">
+    <h2><span class="no">2</span>참가비</h2>
+    <div class="fee">
+      <div class="row"><span>대회 참가비</span><span>50,000원</span></div>
+      <div class="row"><span>특강비</span><span>150,000원</span></div>
+      <div class="row total"><span>합계</span><span>200,000원</span></div>
+    </div>
+    <div class="bank">
+      <div>
+        <small>참가비 입금 · 국민은행 · 예금주 이보현(로보메이커스)</small>
+        <b>816937-04-015915</b>
+      </div>
+      <button class="btn-s" type="button" id="copyBtn">계좌 복사</button>
+    </div>
+  </section>
+
+  <section class="card" id="formCard">
+    <h2><span class="no">3</span>참가신청</h2>
+    <div class="pbox">
+      접수 기간 <b>~ 2026. 12. 31.(목)</b>
+    </div>
+    <div class="closed hidden" id="closedMsg"></div>
+    <form id="form" novalidate>
+      <div class="prog hidden">
+        <label class="opt" id="opt-jr"><input type="radio" name="prog" value="jr">
+          <span><b>주니어 봇볼 챌린지 (초등 1~2학년)</b><small>200,000원 · 접수 ~ 12. 31.(목)</small></span></label>
+      </div>
+
+      <label for="name">참가 원생 이름 <span class="req">*</span></label>
+      <input type="text" id="name" maxlength="20" autocomplete="off" placeholder="예) 홍길동">
+
+      <label for="phone">연락처 <span class="req">*</span></label>
+      <input type="tel" id="phone" inputmode="numeric" maxlength="13" placeholder="010-0000-0000">
+      <div class="hint">보호자 연락처를 적어주세요. 확인 연락을 드립니다.</div>
+
+      <label for="depositor">입금자명 <span style="color:var(--sub);font-weight:400">(원생 이름과 다를 때)</span></label>
+      <input type="text" id="depositor" maxlength="20" autocomplete="off" placeholder="예) 홍판서">
+
+      <label class="agree">
+        <input type="checkbox" id="agree">
+        <span>참가신청 처리를 위해 원생 이름·연락처·입금자명을 수집하며, 행사 종료 후 파기합니다. 이에 동의합니다. <span class="req">*</span></span>
+      </label>
+
+      <button class="submit" type="submit" id="submitBtn">참가신청 하기</button>
+      <div class="err" id="err"></div>
+    </form>
+  </section>
+
+  <section class="card done hidden" id="doneCard">
+    <div class="ic">✓</div>
+    <h3>참가신청이 접수되었습니다</h3>
+    <p id="doneMsg"></p>
+    <div class="bank" style="text-align:left;margin-top:20px">
+      <div><small>국민은행 · 예금주 <span id="doneHolder">이보현(로보메이커스)</span> · <span id="doneAmt">200,000원</span></small><b id="doneAcct">816937-04-015915</b></div>
+      <button class="btn-s" type="button" id="copyBtn2">계좌 복사</button>
+    </div>
+    <p style="margin-top:14px">입금이 확인되면 신청이 확정됩니다.</p>
+  </section>
+
+  <footer>
+    로보메이커스 · 김포한강1로 250 골든타임빌딩 7층 703호<br>
+    문의 031-997-1177
+  </footer>
+  <a class="back" href="../">월드로봇리그 · 로보레이브 참가신청 페이지 ›</a>
+</div>
+
+<script>
+  // ▼ Apps Script 웹앱 배포 후 받은 URL로 바꾸세요 (…/exec 로 끝나는 주소)
+  const API_URL = "https://script.google.com/macros/s/AKfycbxIVdX9hSEgq10jxacuFc01DgcPn31hDQYqdhD8xAY81FFX491oipCwzvAvX2N_z3hncQ/exec";
+
+  const $ = id => document.getElementById(id);
+
+  // 연락처 자동 하이픈
+  $("phone").addEventListener("input", e => {
+    const d = e.target.value.replace(/\D/g, "").slice(0, 11);
+    e.target.value = d.length < 4 ? d : d.length < 8 ? d.slice(0,3)+"-"+d.slice(3) : d.slice(0,3)+"-"+d.slice(3,d.length-4)+"-"+d.slice(-4);
+  });
+
+  const ACCT = {
+    wrl: { no: "205502-04-515303", holder: "이대원" },
+    jr:  { no: "816937-04-015915", holder: "이보현(로보메이커스)" }
+  };
+  let doneProg = "jr";
+  function copyAcct(btn, k){
+    const t = "국민은행 " + ACCT[k].no + " " + ACCT[k].holder;
+    const ok = () => { const o = btn.textContent; btn.textContent = "복사됨"; setTimeout(()=>btn.textContent=o, 1500); };
+    if (navigator.clipboard) navigator.clipboard.writeText(t).then(ok).catch(()=>{});
+    else { const ta=document.createElement("textarea"); ta.value=t; document.body.appendChild(ta); ta.select(); try{document.execCommand("copy");ok();}catch(e){} ta.remove(); }
+  }
+  $("copyBtn").onclick = e => copyAcct(e.target, "jr");
+  $("copyBtn2").onclick = e => copyAcct(e.target, doneProg);
+
+  // 프로그램별 접수 기간 (한국 시간) — 1초마다 다시 검사해 새로고침 없이 열리고 닫힘
+  const PROGS = {
+    jr:  { label: "주니어 봇볼 챌린지", amount: "200,000원", tag: " [주니어봇볼]",
+           open: new Date("2026-12-02T00:00:00+09:00"), close: new Date("2027-01-01T00:00:00+09:00") }  // 12. 31. 자정까지
+  };
+  const isOpen = k => { const n = Date.now(); return n >= PROGS[k].open && n < PROGS[k].close; };
+  const lastClose = Math.max(...Object.values(PROGS).map(p => +p.close));
+  let regTimer = null;
+  function updateReg(){
+    let anyOpen = false;
+    for (const k in PROGS) {
+      const ok = isOpen(k), opt = $("opt-" + k), input = opt.querySelector("input");
+      anyOpen = anyOpen || ok;
+      input.disabled = !ok; opt.classList.toggle("off", !ok);
+      if (!ok && input.checked) input.checked = false;
+      const sm = opt.querySelector("small");
+      if (!ok && !sm.dataset.orig) { sm.dataset.orig = sm.textContent; sm.textContent = PROGS[k].amount + " · " + (Date.now() < PROGS[k].open ? "접수 전" : "접수 마감"); }
+      if (ok && sm.dataset.orig) { sm.textContent = sm.dataset.orig; delete sm.dataset.orig; }
+    }
+    const open = Object.keys(PROGS).filter(isOpen);
+    if (open.length === 1) $("opt-" + open[0]).querySelector("input").checked = true;
+    const box = $("closedMsg");
+    if (anyOpen) { box.classList.add("hidden"); $("form").classList.remove("hidden"); }
+    else {
+      box.textContent = Date.now() >= lastClose ? "접수가 마감되었습니다. 문의 031-997-1177" : "현재 접수 중인 프로그램이 없습니다. 문의 031-997-1177";
+      box.classList.remove("hidden"); $("form").classList.add("hidden");
+    }
+    if (Date.now() >= lastClose && regTimer) { clearInterval(regTimer); regTimer = null; }
+  }
+  updateReg();
+  if (Date.now() < lastClose) regTimer = setInterval(updateReg, 1000);
+
+  $("form").addEventListener("submit", async e => {
+    e.preventDefault();
+    const name = $("name").value.trim();
+    const phone = $("phone").value.trim();
+    const depositor = $("depositor").value.trim();
+    const err = $("err");
+    err.textContent = "";
+
+    const sel = document.querySelector('input[name="prog"]:checked');
+    if (!sel) { err.textContent = "신청 프로그램을 선택해주세요."; return; }
+    const prog = sel.value;
+    if (!isOpen(prog)) { updateReg(); err.textContent = "선택한 프로그램은 접수 기간이 아닙니다."; return; }
+    if (!name) { err.textContent = "참가 원생 이름을 입력해주세요."; $("name").focus(); return; }
+    if (!/^01[016789]-\d{3,4}-\d{4}$/.test(phone)) { err.textContent = "연락처를 정확히 입력해주세요. (예: 010-1234-5678)"; $("phone").focus(); return; }
+    if (!$("agree").checked) { err.textContent = "개인정보 수집에 동의해주세요."; return; }
+
+    const btn = $("submitBtn");
+    btn.disabled = true; btn.textContent = "접수 중…";
+    try {
+      // text/plain 으로 보내야 Apps Script에서 CORS 사전요청 없이 받습니다
+      const res = await fetch(API_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        // 시트·알림에서 구분되도록 주니어 봇볼은 이름 뒤에 [주니어봇볼] 표시
+        body: JSON.stringify({ name: name + PROGS[prog].tag, phone, depositor, program: PROGS[prog].label })
+      });
+      const data = await res.json();
+      if (!data.ok) throw new Error(data.message || "접수에 실패했습니다.");
+      $("formCard").classList.add("hidden");
+      $("doneAmt").textContent = PROGS[prog].amount;
+      doneProg = prog;
+      $("doneAcct").textContent = ACCT[prog].no;
+      $("doneHolder").textContent = ACCT[prog].holder;
+      $("doneMsg").textContent = data.duplicate
+        ? `${name} 원생은 이미 ${PROGS[prog].label}에 신청되어 있습니다.`
+        : `${name} 원생의 ${PROGS[prog].label} 신청이 운영자에게 전달되었습니다.`;
+      $("doneCard").classList.remove("hidden");
+      $("doneCard").scrollIntoView({ behavior: "smooth", block: "start" });
+    } catch (ex) {
+      err.textContent = (ex && ex.message && !/fetch|JSON/i.test(ex.message))
+        ? ex.message
+        : "일시적인 오류로 접수되지 않았습니다. 잠시 후 다시 시도하거나 031-997-1177로 연락주세요.";
+    } finally {
+      btn.disabled = false; btn.textContent = "참가신청 하기";
+    }
+  });
+</script>
+</body>
+</html>
