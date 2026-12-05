@@ -93,7 +93,7 @@
   <h1>월드로봇리그 2027 &amp;<br>로보레이브 코리아 오픈 2027<br>참가신청 안내</h1>
   <p>로보메이커스 원생 대상 캠프 · 대회 특강</p>
   <div class="periods">
-    <div class="period">로보메이커스 접수 11. 23.(월) ~ 12. 4.(금)</div>
+    <div class="period">로보메이커스 접수 11. 23.(월) ~ 12. 31.(목)</div>
     <a class="period" href="junior/">주니어 봇볼 챌린지 안내 · 신청 ›</a>
   </div>
 </header>
@@ -158,13 +158,13 @@
   <section class="card" id="formCard">
     <h2><span class="no">5</span>참가신청</h2>
     <div class="pbox">
-      로보메이커스 접수 기간 <b>2026. 11. 23.(월) ~ 12. 4.(금)</b>
+      로보메이커스 접수 기간 <b>2026. 11. 23.(월) ~ 12. 31.(목)</b>
     </div>
     <div class="closed hidden" id="closedMsg"></div>
     <form id="form" novalidate>
       <div class="prog hidden">
         <label class="opt" id="opt-wrl"><input type="radio" name="prog" value="wrl">
-          <span><b>월드로봇리그 · 로보레이브 캠프 + 대회 특강</b><small>700,000원 · 접수 ~ 12. 4.(금)</small></span></label>
+          <span><b>월드로봇리그 · 로보레이브 캠프 + 대회 특강</b><small>700,000원 · 접수 ~ 12. 31.(목)</small></span></label>
       </div>
 
       <label for="name">참가 원생 이름 <span class="req">*</span></label>
@@ -233,7 +233,7 @@
   // 프로그램별 접수 기간 (한국 시간) — 1초마다 다시 검사해 새로고침 없이 열리고 닫힘
   const PROGS = {
     wrl: { label: "월드로봇리그 · 로보레이브 캠프 + 대회 특강", amount: "700,000원", tag: "",
-           open: new Date("2026-11-23T00:00:00+09:00"), close: new Date("2026-12-05T00:00:00+09:00") }, // 12. 4. 자정까지
+           open: new Date("2026-11-23T00:00:00+09:00"), close: new Date("2027-01-01T00:00:00+09:00") }, // 12. 31. 자정까지
   };
   const isOpen = k => { const n = Date.now(); return n >= PROGS[k].open && n < PROGS[k].close; };
   const lastClose = Math.max(...Object.values(PROGS).map(p => +p.close));
